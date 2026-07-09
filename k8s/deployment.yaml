@@ -43,6 +43,8 @@ spec:
               value: "1.0.0"
             - name: LOG_LEVEL
               value: info
+            - name: TYPEORM_SYNCHRONIZE
+              value: "true"
           resources:
             requests:
               cpu: 100m

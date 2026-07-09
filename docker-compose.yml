@@ -24,6 +24,7 @@ services:
       LOG_LEVEL: info
       APP_VERSION: local
       PORT: 3000
+      TYPEORM_SYNCHRONIZE: "true"
     ports:
       - "3000:3000"
     depends_on:

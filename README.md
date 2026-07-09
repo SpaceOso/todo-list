@@ -32,7 +32,7 @@ docker compose up --build
 ## Project Structure
 
 ```
-├── api/                  # Node.js REST API
+├── api/                  # NestJS + TypeScript REST API
 ├── frontend/             # Static UI (nginx)
 ├── k8s/                  # Kubernetes manifests
 ├── terraform/            # AWS infrastructure (ECR, CloudWatch)
@@ -63,6 +63,7 @@ docker compose up db -d
 cd api
 npm install
 DATABASE_URL=postgresql://todo:todo@localhost:5432/todo npm run dev
+# API runs at http://localhost:3000 with hot reload
 
 # Frontend (any static server, or use docker compose)
 ```

@@ -7,7 +7,7 @@ A deliberately simple todo list application designed to demonstrate production-g
 ```
 ┌─────────────┐     ┌──────────────┐     ┌────────────┐
 │   Browser   │────▶│   Frontend   │────▶│  Todo API  │
-│             │     │   (nginx)    │     │  (Node.js) │
+│             │     │   (nginx)    │     │  (NestJS)  │
 └─────────────┘     └──────────────┘     └─────┬──────┘
                                                │
                     ┌──────────────┐           │
@@ -23,13 +23,14 @@ A deliberately simple todo list application designed to demonstrate production-g
 
 ### API (`api/`)
 
-Node.js Express service with:
+NestJS + TypeScript service with:
 
 - **Liveness** (`/health`) — process is running
 - **Readiness** (`/ready`) — can serve traffic (DB reachable)
-- **Metrics** (`/metrics`) — Prometheus exposition format
-- **Structured logging** — JSON logs via pino with request correlation
-- **Graceful shutdown** — drains connections on SIGTERM
+- **Metrics** (`/metrics`) — Prometheus exposition format via `@willsoto/nestjs-prometheus`
+- **Structured logging** — JSON logs via `nestjs-pino` with request correlation
+- **Validation** — DTOs with `class-validator`
+- **Graceful shutdown** — NestJS shutdown hooks on SIGTERM
 
 ### Frontend (`frontend/`)
 
