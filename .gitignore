@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+coverage/
+.env
+.env.*
+!.env.example
+
+# Build artifacts
+dist/
+build/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+
+# Docker
+pgdata/
+
+# Logs
+*.log
