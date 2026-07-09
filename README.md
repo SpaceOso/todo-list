@@ -16,6 +16,21 @@ A simple todo list application built to showcase **Site Reliability Engineering*
 
 **Prerequisites:** Docker and Docker Compose
 
+### Development (hot reload)
+
+```bash
+docker compose -f docker-compose.dev.yml up --build
+```
+
+| Service | URL |
+|---------|-----|
+| App (Vite HMR) | http://localhost:5173 |
+| API (NestJS watch) | http://localhost:3000 |
+
+Edit files in `frontend/src` or `api/src` — changes reload automatically.
+
+### Production-like stack
+
 ```bash
 docker compose up --build
 ```
@@ -33,7 +48,7 @@ docker compose up --build
 
 ```
 ├── api/                  # NestJS + TypeScript REST API
-├── frontend/             # Static UI (nginx)
+├── frontend/             # React + Vite + TypeScript UI
 ├── k8s/                  # Kubernetes manifests
 ├── terraform/            # AWS infrastructure (ECR, CloudWatch)
 ├── monitoring/           # Prometheus config
@@ -55,6 +70,16 @@ docker compose up --build
 
 ## Local Development
 
+### All-in-Docker with hot reload (recommended)
+
+```bash
+docker compose -f docker-compose.dev.yml up --build
+# UI:  http://localhost:5173  (Vite HMR)
+# API: http://localhost:3000  (NestJS --watch)
+```
+
+### Hybrid (DB in Docker, code on host)
+
 ```bash
 # Start only the database
 docker compose up db -d
@@ -65,7 +90,11 @@ npm install
 DATABASE_URL=postgresql://todo:todo@localhost:5432/todo npm run dev
 # API runs at http://localhost:3000 with hot reload
 
-# Frontend (any static server, or use docker compose)
+# Frontend (Vite dev server with API proxy)
+cd frontend
+npm install
+npm run dev
+# UI at http://localhost:5173
 ```
 
 ## Running Tests
@@ -97,11 +126,39 @@ The GitHub Actions workflow (`.github/workflows/ci.yml`) runs on every push and 
 
 ## Kubernetes Deployment
 
+Deploys **PostgreSQL, API, and frontend** together in the `todo-list` namespace.
+
+**Prerequisites:** Docker, `kubectl`, and a local cluster (Docker Desktop Kubernetes, minikube, or kind).
+
 ```bash
-# Customize secrets first
-cp k8s/secrets.example.yaml k8s/secrets.yaml
-kubectl apply -f k8s/secrets.yaml
-kubectl apply -f k8s/deployment.yaml
+# One command — builds images and applies all manifests
+./scripts/k8s-deploy.sh docker-desktop   # or: minikube | kind
+
+# Windows PowerShell
+.\scripts\k8s-deploy.ps1 -Cluster docker-desktop
+```
+
+Or manually:
+
+```bash
+docker build -t todo-api:latest ./api
+docker build -t todo-frontend:latest ./frontend
+kubectl apply -k k8s/
+kubectl wait --for=condition=ready pod -l app.kubernetes.io/part-of=todo-list -n todo-list --timeout=180s
+```
+
+| Resource | What it does |
+|----------|--------------|
+| `postgres` StatefulSet | Database with persistent volume |
+| `todo-api` Deployment | NestJS backend (waits for DB via init container) |
+| `todo-frontend` Deployment | nginx UI (waits for API, proxies `/api`) |
+| `todo-frontend` NodePort | App at **http://localhost:30080** |
+| Ingress | Optional — **http://todo.local** (needs nginx ingress controller) |
+
+Tear down:
+
+```bash
+kubectl delete -k k8s/
 ```
 
 ## Terraform (AWS)

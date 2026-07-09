@@ -1,41 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Todo List — SRE Demo</title>
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <main class="container">
-    <header>
-      <h1>Todo List</h1>
-      <p class="subtitle">Simple app, production-grade ops</p>
-    </header>
-
-    <form id="todo-form" class="todo-form">
-      <input
-        id="todo-input"
-        type="text"
-        placeholder="What needs to be done?"
-        maxlength="500"
-        required
-        autocomplete="off"
-      />
-      <button type="submit">Add</button>
-    </form>
-
-    <div id="status" class="status" role="status" aria-live="polite"></div>
-
-    <ul id="todo-list" class="todo-list"></ul>
-
-    <footer class="footer">
-      <span id="todo-count">0 items</span>
-      <a href="/health" target="_blank" rel="noopener">Health</a>
-      <a href="/metrics" target="_blank" rel="noopener">Metrics</a>
-    </footer>
-  </main>
-
-  <script src="app.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo List — SRE Demo</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

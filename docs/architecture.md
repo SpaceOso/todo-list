@@ -34,7 +34,7 @@ NestJS + TypeScript service with:
 
 ### Frontend (`frontend/`)
 
-Static HTML/CSS/JS served by nginx. Proxies API requests to the backend.
+Vite + React + TypeScript app. `npm run dev` for local development; production Docker image builds with Vite and serves `dist/` via nginx, proxying API requests to the backend.
 
 ### Infrastructure
 
@@ -60,9 +60,11 @@ docker compose up --build
 ### Kubernetes
 
 ```bash
-kubectl apply -f k8s/secrets.example.yaml  # customize first
-kubectl apply -f k8s/deployment.yaml
+./scripts/k8s-deploy.sh docker-desktop
+# Opens app at http://localhost:30080
 ```
+
+Manifests in `k8s/` deploy postgres, API, and frontend as one stack via `kubectl apply -k k8s/`.
 
 ### Terraform (AWS)
 
