@@ -7,7 +7,7 @@ A deliberately simple todo list application designed to demonstrate production-g
 ```
 ┌─────────────┐     ┌──────────────┐     ┌────────────┐
 │   Browser   │────▶│   Frontend   │────▶│  Todo API  │
-│             │     │   (nginx)    │     │  (Node.js) │
+│             │     │   (nginx)    │     │  (NestJS)  │
 └─────────────┘     └──────────────┘     └─────┬──────┘
                                                │
                     ┌──────────────┐           │
@@ -23,17 +23,18 @@ A deliberately simple todo list application designed to demonstrate production-g
 
 ### API (`api/`)
 
-Node.js Express service with:
+NestJS + TypeScript service with:
 
 - **Liveness** (`/health`) — process is running
 - **Readiness** (`/ready`) — can serve traffic (DB reachable)
-- **Metrics** (`/metrics`) — Prometheus exposition format
-- **Structured logging** — JSON logs via pino with request correlation
-- **Graceful shutdown** — drains connections on SIGTERM
+- **Metrics** (`/metrics`) — Prometheus exposition format via `@willsoto/nestjs-prometheus`
+- **Structured logging** — JSON logs via `nestjs-pino` with request correlation
+- **Validation** — DTOs with `class-validator`
+- **Graceful shutdown** — NestJS shutdown hooks on SIGTERM
 
 ### Frontend (`frontend/`)
 
-Static HTML/CSS/JS served by nginx. Proxies API requests to the backend.
+Vite + React + TypeScript app. `npm run dev` for local development; production Docker image builds with Vite and serves `dist/` via nginx, proxying API requests to the backend.
 
 ### Infrastructure
 
@@ -59,9 +60,11 @@ docker compose up --build
 ### Kubernetes
 
 ```bash
-kubectl apply -f k8s/secrets.example.yaml  # customize first
-kubectl apply -f k8s/deployment.yaml
+./scripts/k8s-deploy.sh docker-desktop
+# Opens app at http://localhost:30080
 ```
+
+Manifests in `k8s/` deploy postgres, API, and frontend as one stack via `kubectl apply -k k8s/`.
 
 ### Terraform (AWS)
 

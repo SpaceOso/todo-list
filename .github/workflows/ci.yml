@@ -61,6 +61,7 @@ jobs:
           cache: npm
           cache-dependency-path: api/package-lock.json
       - run: npm ci
+      - run: npm run build
       - run: npm run test:ci
       - name: Upload coverage
         uses: actions/upload-artifact@v4
